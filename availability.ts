@@ -1,0 +1,51 @@
+import { z } from "zod";
+
+export const apartmentSchema = z.object({
+  code: z.string().min(1),
+  name: z.string().min(1),
+  address: z.string().optional().nullable(),
+  area: z.string().min(1),
+  zone: z.string().optional().nullable(),
+  type: z.string().optional().nullable(),
+  bedrooms: z.coerce.number().int().optional().nullable(),
+  bathrooms: z.coerce.number().int().optional().nullable(),
+  bedSpaces: z.coerce.number().int().optional().nullable(),
+  maxOccupancy: z.coerce.number().int().optional().nullable(),
+  ownerAgency: z.string().optional().nullable(),
+  contactPerson: z.string().optional().nullable(),
+  contactEmail: z.string().optional().nullable(),
+  contactPhone: z.string().optional().nullable(),
+  monthlyCost: z.coerce.number().optional().nullable(),
+  nightlyCost: z.coerce.number().optional().nullable(),
+  securityDeposit: z.coerce.number().optional().nullable(),
+  cleaningCost: z.coerce.number().optional().nullable(),
+  utilitiesCost: z.coerce.number().optional().nullable(),
+  agencyCommission: z.coerce.number().optional().nullable(),
+  wifiIncluded: z.coerce.boolean().default(false),
+  parkingIncluded: z.coerce.boolean().default(false),
+  cleaningIncluded: z.coerce.boolean().default(false),
+  contractStart: z.string().optional().nullable(),
+  contractEnd: z.string().optional().nullable(),
+  status: z.string().default("AVAILABLE"),
+  visibleSelfBooking: z.coerce.boolean().default(true),
+  internalNotes: z.string().optional().nullable(),
+  userNotes: z.string().optional().nullable(),
+  mapsLink: z.string().optional().nullable()
+});
+
+export const bookingRequestSchema = z.object({
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  email: z.string().email(),
+  phone: z.string().optional().nullable(),
+  roleDepartment: z.string().optional().nullable(),
+  teamCompany: z.string().optional().nullable(),
+  guests: z.coerce.number().int().min(1),
+  apartmentId: z.string().min(1),
+  checkIn: z.string().min(1),
+  checkOut: z.string().min(1),
+  arrivalTime: z.string().optional().nullable(),
+  departureTime: z.string().optional().nullable(),
+  specialRequests: z.string().optional().nullable(),
+  privacyConsent: z.literal(true)
+});
